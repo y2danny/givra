@@ -1,0 +1,242 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Custom font faces ─── */
+@font-face {
+  font-family: 'Rules';
+  src: url('/fonts/Rules-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Selecta';
+  src: url('/fonts/Selecta-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+ * Givra design system.
+ * Brand palette per PRODUCT.md:
+ *   Cerulean #3AAFD4  — primary
+ *   Wine     #7B1E3E  — accent
+ *   Ink      #0E1117  — foreground
+ *   Chalk    #F6F6F4  — background
+ *   Gold     #D4A853  — premium tier (unused in MVP)
+ *
+ * All colors in oklch. Donor widget overrides --primary at runtime
+ * from URL params so the host org's brand wins on the donor surface.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-sans:
+    "General Sans", "Selecta", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Rules", "General Sans", "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-soft: 0 1px 2px oklch(0.15 0.02 250 / 0.04), 0 4px 12px oklch(0.15 0.02 250 / 0.06);
+  --shadow-elevated: 0 8px 24px oklch(0.15 0.02 250 / 0.08), 0 2px 6px oklch(0.15 0.02 250 / 0.04);
+  --shadow-widget: 0 24px 60px -12px oklch(0.15 0.02 250 / 0.18);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Chalk background, Ink foreground */
+  --background: oklch(0.985 0.002 95);          /* #F6F6F4 chalk */
+  --foreground: oklch(0.16 0.013 264);          /* #0E1117 ink */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.013 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.013 264);
+
+  /* Cerulean primary #3AAFD4 */
+  --primary: oklch(0.72 0.115 220);
+  --primary-foreground: oklch(0.99 0.003 240);
+  --primary-soft: oklch(0.95 0.03 220);
+
+  --secondary: oklch(0.96 0.005 240);
+  --secondary-foreground: oklch(0.16 0.013 264);
+
+  --muted: oklch(0.955 0.004 240);
+  --muted-foreground: oklch(0.46 0.012 264);
+
+  --accent: oklch(0.94 0.025 220);
+  --accent-foreground: oklch(0.16 0.013 264);
+
+  /* Wine #7B1E3E — used for destructive + accents like progress fill on dashboard */
+  --destructive: oklch(0.42 0.135 12);
+  --destructive-foreground: oklch(0.99 0.003 240);
+
+  --success: oklch(0.62 0.16 150);
+  --success-foreground: oklch(0.99 0.003 240);
+
+  /* Gold — premium only */
+  --gold: oklch(0.78 0.105 80);
+  --gold-foreground: oklch(0.16 0.013 264);
+
+  --border: oklch(0.91 0.005 240);
+  --input: oklch(0.91 0.005 240);
+  --ring: oklch(0.72 0.115 220);
+
+  --chart-1: oklch(0.72 0.115 220);
+  --chart-2: oklch(0.42 0.135 12);
+  --chart-3: oklch(0.78 0.105 80);
+  --chart-4: oklch(0.62 0.16 150);
+  --chart-5: oklch(0.46 0.012 264);
+
+  --sidebar: oklch(0.99 0.002 95);
+  --sidebar-foreground: oklch(0.16 0.013 264);
+  --sidebar-primary: oklch(0.72 0.115 220);
+  --sidebar-primary-foreground: oklch(0.99 0.003 240);
+  --sidebar-accent: oklch(0.955 0.004 240);
+  --sidebar-accent-foreground: oklch(0.16 0.013 264);
+  --sidebar-border: oklch(0.91 0.005 240);
+  --sidebar-ring: oklch(0.72 0.115 220);
+}
+
+.dark {
+  --background: oklch(0.16 0.013 264);
+  --foreground: oklch(0.985 0.002 95);
+  --card: oklch(0.205 0.015 264);
+  --card-foreground: oklch(0.985 0.002 95);
+  --popover: oklch(0.205 0.015 264);
+  --popover-foreground: oklch(0.985 0.002 95);
+  --primary: oklch(0.72 0.115 220);
+  --primary-foreground: oklch(0.16 0.013 264);
+  --primary-soft: oklch(0.3 0.04 220);
+  --secondary: oklch(0.27 0.015 264);
+  --secondary-foreground: oklch(0.985 0.002 95);
+  --muted: oklch(0.27 0.015 264);
+  --muted-foreground: oklch(0.7 0.012 264);
+  --accent: oklch(0.3 0.04 220);
+  --accent-foreground: oklch(0.985 0.002 95);
+  --destructive: oklch(0.55 0.16 12);
+  --destructive-foreground: oklch(0.985 0.002 95);
+  --success: oklch(0.7 0.16 150);
+  --success-foreground: oklch(0.16 0.013 264);
+  --gold: oklch(0.78 0.105 80);
+  --gold-foreground: oklch(0.16 0.013 264);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.115 220);
+  --sidebar: oklch(0.205 0.015 264);
+  --sidebar-foreground: oklch(0.985 0.002 95);
+  --sidebar-primary: oklch(0.72 0.115 220);
+  --sidebar-primary-foreground: oklch(0.16 0.013 264);
+  --sidebar-accent: oklch(0.27 0.015 264);
+  --sidebar-accent-foreground: oklch(0.985 0.002 95);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.115 220);
+}
+
+/*
+ * Donor-widget theme override.
+ * The /c/:slug route reads ?primary=HEX from the URL and sets these
+ * variables on a wrapper element so the host org's brand color
+ * cascades through every shadcn component inside the widget.
+ */
+[data-givra-widget] {
+  background: transparent;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Hide scrollbar on horizontal scroll carousels (WebKit) */
+[style*="scrollbar-width"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animated checkmark draw */
+.checkmark-draw {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  animation: drawCheck 0.4s ease forwards;
+}
+
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
