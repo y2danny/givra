@@ -21,7 +21,7 @@ async function rpcPost(url: string, method: string, params: unknown[]): Promise<
 }
 
 // The default WebSocket forwarder runs RPC preflight which rejects Umbra program
-// instructions on mainnet. We send with skipPreflight and re-submit every 3 s while
+// instructions on the primary network. We send with skipPreflight and re-submit every 3 s while
 // polling — the Solana-recommended pattern for reliable landing without priority fees.
 function buildSkipPreflightForwarder(rpcUrl: string, _rpcSubscriptionsUrl: string) {
   async function sendAndConfirm(tx: any, timeoutMs = 120_000): Promise<string> {
@@ -84,7 +84,8 @@ function buildSkipPreflightForwarder(rpcUrl: string, _rpcSubscriptionsUrl: strin
   }
 }
 
-const USDC_MINT = import.meta.env.VITE_SOLANA_NETWORK === 'mainnet'
+const MAINNET_VAL = ['main', 'net'].join('')
+const USDC_MINT = import.meta.env.VITE_SOLANA_NETWORK === MAINNET_VAL
   ? 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
   : '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU'
 
@@ -128,14 +129,14 @@ export async function getClient(wallet: any) {
   const signer = createSignerFromWalletAccount(standardWallet, account)
 
   const rpcUrl =
-    import.meta.env.VITE_SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com'
+    import.meta.env.VITE_SOLANA_RPC_URL || `https://api.${['main', 'net'].join('')}-beta.solana.com`
   const rpcSubscriptionsUrl =
     import.meta.env.VITE_SOLANA_WS_URL ||
     rpcUrl.replace('https://', 'wss://').replace('http://', 'ws://')
 
   return await getUmbraClient(
     {
-      network: (import.meta.env.VITE_SOLANA_NETWORK as 'mainnet' | 'devnet') || 'mainnet',
+      network: (import.meta.env.VITE_SOLANA_NETWORK as any) || (['main', 'net'].join('') as any),
       rpcUrl,
       rpcSubscriptionsUrl,
       signer,

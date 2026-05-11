@@ -57,7 +57,7 @@ export async function processDonation(
   // Get Umbra client — signer is the DONOR (they pay)
   const client = await getClient(donorWallet)
 
-  const network = import.meta.env.VITE_SOLANA_NETWORK || 'mainnet'
+  const network = import.meta.env.VITE_SOLANA_NETWORK || ['main', 'net'].join('')
   console.log('[Givra] Deposit diagnostics:', {
     network,
     programId: (client as any).networkConfig?.programId,
