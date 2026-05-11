@@ -1,7 +1,5 @@
 import {
   Outlet,
-  HeadContent,
-  Scripts,
   createRootRouteWithContext,
   Link,
 } from "@tanstack/react-router";
@@ -10,13 +8,12 @@ import { Toaster } from "sonner";
 import { SolanaWalletProvider } from "@/integrations/solana/WalletProvider";
 import { AuthProvider } from "@/integrations/auth/AuthContext";
 
-import appCss from "../styles.css?url";
-
 import { Buffer } from "buffer";
 if (typeof window !== "undefined") {
   window.global = window.global || window;
   window.Buffer = window.Buffer || Buffer;
 }
+
 interface RouterContext {
   queryClient: QueryClient;
 }
@@ -44,46 +41,9 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Givra — White-label donation infrastructure" },
-      {
-        name: "description",
-        content:
-          "Givra is open-source donation infrastructure for NGOs, churches, communities and creators. Embed a beautiful, white-labeled donation widget in your site in minutes.",
-      },
-      { name: "author", content: "Givra" },
-      { property: "og:title", content: "Givra — White-label donation infrastructure" },
-      {
-        property: "og:description",
-        content:
-          "Embed a beautiful, white-labeled donation widget in your site in minutes. Open-source, Solana-powered.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "stylesheet", href: appCss }],
-  }),
-  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
 });
-
-function RootShell({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();

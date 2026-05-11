@@ -18,7 +18,11 @@ import type { Session } from "@supabase/supabase-js";
 import { useWallet } from "@solana/wallet-adapter-react";
 import bs58 from "bs58";
 import { supabase } from "@/integrations/supabase/client";
-import { requestSiwsNonce, verifySiws } from "@/server/auth.functions";
+
+// Mocks for SIWS — these require a server to function.
+// For static SPA deployment, we stub them out to allow the build to pass.
+const requestSiwsNonce = async (args: any) => ({ nonce: 'mock-nonce', message: 'Sign-in requires a server. Check back soon!' });
+const verifySiws = async (args: any) => { throw new Error("Sign-in is currently unavailable in static mode."); };
 
 interface AuthState {
   session: Session | null;
